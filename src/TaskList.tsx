@@ -1,27 +1,20 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
 import { Input, Button, Select, Tag, Checkbox, Card, Space } from "antd";
-import { CheckCircleOutlined, CiCircleOutlined, ToolOutlined } from '@ant-design/icons';
+import {  CiCircleOutlined, ToolOutlined } from '@ant-design/icons';
 import AiPlan from "@/AiPlan";
+import { formatDate } from "@/utils/formDate";
+import { getStatusConfig, getPriorityConfig } from "@/utils/config";
 
-interface Task {
-  id: number;
-  name: string;
-  description: string;
-  status: string;
-  priority: string;
-  created_at: string;
-}
+import type { Task } from "@/api/task";
+// 不加 type → 导入的是“值”（变量、函数、类等）
+// 加 type → 导入的是“类型”（接口、类型别名、枚举类型等）
+import type { PlanItem } from "@/api/aiPlanning";
+import { api } from "@/api/api";
 
-interface PlanItem {
-  name: string;
-  description: string;
-  priority: string;
-}
 
-const api = axios.create({
-  baseURL: "http://localhost:8080/api",
-});
+
+
+
 
 export default function TaskList() {
   const [tasks, setTasks] = useState<Task[]>([]);
@@ -85,30 +78,9 @@ export default function TaskList() {
     fetchTask();
   };
 
-  const getStatusConfig = (status: string) => {
-    return status === "已完成" 
-      ? { color: 'green', label: '已完成', icon: <CheckCircleOutlined className="text-green-500" /> }
-      : { color: 'orange', label: '待办', icon: <CiCircleOutlined className="text-orange-400" /> };
-  };
 
-  const getPriorityConfig = (priority: string) => {
-    switch (priority) {
-      case '高': return { color: 'red', bgColor: 'bg-red-50', text: '高优先级' };
-      case '中': return { color: 'orange', bgColor: 'bg-orange-50', text: '中优先级' };
-      case '低': return { color: 'green', bgColor: 'bg-green-50', text: '低优先级' };
-      default: return { color: 'gray', bgColor: 'bg-gray-50', text: priority };
-    }
-  };
 
-  const formatDate = (dateStr: string) => {
-    const date = new Date(dateStr);
-    return date.toLocaleDateString('zh-CN', { 
-      month: 'short', 
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit'
-    });
-  };
+
 
   useEffect(() => {
     fetchTask();
