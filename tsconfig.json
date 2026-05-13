@@ -3,5 +3,19 @@
   "references": [
     { "path": "./tsconfig.app.json" },
     { "path": "./tsconfig.node.json" }
-  ]
+  ],
+//8. 可以不要，不在这里配置
+  // "compilerOptions":{
+  //   "baseUrl" : ".", 
+  //   "paths":{
+  //     "@/*":["./src/*"]
+  //   }
+  // }
 }
+// 看报错信息，确认是什么工具报的（TS？Vite？）
+
+// 在项目里搜索 tsconfig，看有几个配置文件
+
+// 看哪个文件里有 "compilerOptions" — 一般就是在那里面配
+
+// 改完重启 TS 服务器（Ctrl+Shift+P → Restart TS server）

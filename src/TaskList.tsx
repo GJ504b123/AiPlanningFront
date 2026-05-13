@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import { Input, Button, Select, Tag, Checkbox, Card, Space } from "antd";
 import { CheckCircleOutlined, CiCircleOutlined, ToolOutlined } from '@ant-design/icons';
-import AiPlan from "./AiPlan";
+import AiPlan from "@/AiPlan";
 
 interface Task {
   id: number;
