@@ -1,6 +1,5 @@
 import { Card, Select } from "antd";
 import { useState } from "react";
-import { api } from "@/api/api";
 import type { Task } from "@/api/task";
 
 
@@ -8,25 +7,17 @@ import type { Task } from "@/api/task";
 interface FilterBarProps{
     tasks:Task[],
     setTasks:(tasks:Task[]) => void,
+    onFetchByStatus:(newStatus:string) =>void
+    onFetchByPriority:(newPriority:string) =>void
 
 }
 
-export default function FilterBar({tasks,setTasks}:FilterBarProps){
+export default function FilterBar({tasks,onFetchByPriority,onFetchByStatus}:FilterBarProps){
   const [filterStatus, setFilterStatus] = useState("全部");
   const [filterPriority, setFilterPriority] = useState("全部");
-  const fetchTaskByStatus = async (status: string) => {
-  const res = status === "全部" 
-      ? await api.get("/tasks") 
-      : await api.get(`/tasks/status/${status}`);
-    setTasks(res.data);
-  };
 
-  const fetchTaskByPriority = async (priority: string) => {
-    const res = priority === "全部" 
-      ? await api.get("/tasks") 
-      : await api.get(`/tasks/priority/${priority}`);
-    setTasks(res.data);
-  };
+
+
     return(
         <>
          <Card className="mb-6 border-0 shadow-lg rounded-2xl bg-white">
@@ -40,7 +31,7 @@ export default function FilterBar({tasks,setTasks}:FilterBarProps){
                 { value: '已完成', label: "已完成" },
               ]}
               value={filterStatus}
-              onChange={(value) => { setFilterStatus(value); fetchTaskByStatus(value); }}
+              onChange={(value) => { setFilterStatus(value); onFetchByStatus(value); }}
               className="w-32"
             />
             <Select 
@@ -52,7 +43,7 @@ export default function FilterBar({tasks,setTasks}:FilterBarProps){
                 { value: '低', label: "低优先级" },
               ]}
               value={filterPriority}
-              onChange={(value) => { setFilterPriority(value); fetchTaskByPriority(value); }}
+              onChange={(value) => { setFilterPriority(value); onFetchByPriority(value); }}
               className="w-32"
             />
             <div className="flex-1" />

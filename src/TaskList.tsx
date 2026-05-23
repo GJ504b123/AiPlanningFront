@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import {  Card,  } from "antd";
 import {   ToolOutlined } from '@ant-design/icons';
-import AiPlan from "@/AiPlan";
+import AiPlan from "@/component/AiPlan";
 // import { getStatusConfig, getPriorityConfig } from "@/utils/config";
 import TaskCard from "@/component/TaskCard";
 
@@ -26,8 +26,17 @@ export default function TaskList() {
 
       const [tasks, setTasks] = useState<Task[]>([]);
 
-
-
+const handleAddTask = async (newTask: { name: string; description: string; status: string; priority: string }) => {
+  if (!newTask.name) return;
+  const res = await api.post("/tasks", newTask);
+  setTasks(prev => [...prev, res.data]);  // 直接添加新任务到列表
+};
+  const fetchTaskByStatus = async (status: string) => {
+  const res = status === "全部" 
+      ? await api.get("/tasks") 
+      : await api.get(`/tasks/status/${status}`);
+    setTasks(res.data);
+  };
 
   const handleAddPlanToTasks = async (plans: PlanItem[]) => {
     for (const plan of plans) {
@@ -43,11 +52,23 @@ export default function TaskList() {
   };
 
   const fetchTask = async () => {
+    try{
     const res = await api.get("/tasks");
-    setTasks(res.data);
+       setTasks(res.data||[]);
+    }catch(err){
+      console.log("获取任务失败",err)
+      setTasks([])
+    }
+ 
+   
   };
 
-
+  const fetchTaskByPriority = async (priority: string) => {
+    const res = priority === "全部" 
+      ? await api.get("/tasks") 
+      : await api.get(`/tasks/priority/${priority}`);
+    setTasks(res.data);
+  };
 
   const handleDelete = async (id: number) => {
     await api.delete(`/tasks/${id}`);
@@ -61,7 +82,7 @@ export default function TaskList() {
   };
 
 
-
+console.log(tasks.length)
 
 
   useEffect(() => {
@@ -82,10 +103,10 @@ export default function TaskList() {
         <AiPlan onPlanGenerated={handleAddPlanToTasks} />
 
         {/* 添加任务区域 */}
-        <AddTaskArea  onFetch={fetchTask}   />
+        <AddTaskArea  onAdd={handleAddTask}   />
 
         {/* 筛选栏 */}
-        <FilterBar tasks={tasks} setTasks={setTasks} />
+        <FilterBar tasks={tasks} setTasks={setTasks}  onFetchByStatus={fetchTaskByStatus} onFetchByPriority={fetchTaskByPriority} />
 
 
 

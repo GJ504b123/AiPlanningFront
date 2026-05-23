@@ -51,11 +51,11 @@ export default function TaskCard({task,onAdd,onDelete}:TaskCardProps){
                     
                     {/* 删除按钮 */}
                     <Button 
-                      type="text" 
                       danger 
                       onClick={() => onDelete(task.id)}
-                      className="opacity-0 group-hover:opacity-100 transition-opacity"
-                    />
+                      className=" group-hover:opacity-0 transition-opacity"
+                    >delete</Button>
+                    
                   </div>
                 </Card>
     )

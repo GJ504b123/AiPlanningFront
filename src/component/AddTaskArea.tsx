@@ -1,26 +1,16 @@
 import {Card,Input,Select,Button} from 'antd'
-// import type {Task} from "@/api/task"
-import {api} from "@/api/api"
 import {useState} from "react"
 interface AddTaskAreaProps{
-    onFetch:()=>void
+    onAdd:(newTask:{name:string;description:string;status:string;priority:string;}) =>void
 
 }
 
-export default function AddTaskArea({onFetch}:AddTaskAreaProps){
+export default function AddTaskArea({onAdd}:AddTaskAreaProps){
       const [name, setName] = useState("");
       const [description, setDescription] = useState("");
       const [status, setStatus] = useState("待办");
       const [priority, setPriority] = useState("中");
-  const handleAddTask = async () => {
-    if (!name) return;
-    await api.post("/tasks", { name, description, status, priority });
-    setName("");
-    setDescription("");
-    setStatus("待办");
-    setPriority("中");
-    onFetch();
-  };
+
   
     return(
         <>
@@ -68,7 +58,13 @@ export default function AddTaskArea({onFetch}:AddTaskAreaProps){
             />
             <Button 
               type="primary" 
-              onClick={()=>handleAddTask()}
+                onClick={()=>{
+                  onAdd({name,description,status,priority});
+                      setName("");
+    setDescription("");
+    setStatus("待办");
+    setPriority("中");
+                }}
               size="large"
               className="bg-gradient-to-r from-indigo-500 to-purple-500 hover:from-indigo-600 hover:to-purple-600 shadow-md hover:shadow-lg transition-all"
               disabled={!name}
